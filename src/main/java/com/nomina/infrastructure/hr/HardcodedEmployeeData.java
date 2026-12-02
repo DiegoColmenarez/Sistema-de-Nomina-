@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
+import org.springframework.stereotype.Component;
 /**
  * Simula la API externa de RR. HH.: entrega a Nómina los contratos de 15 empleados de ejemplo
  * (4 asalariados, 4 por horas, 4 por comisión y 3 temporales). Todos tienen el mismo salario base;
@@ -20,6 +20,7 @@ import java.util.UUID;
  *
  * Ids: 01-04 asalariados, 05-08 por horas, 09-12 por comisión, 13-15 temporales.
  */
+@Component
 public final class HardcodedEmployeeData implements EmployeeDataPort {
 
     // Según las reglas de negocio, todos los empleados comparten el mismo salario base y la misma tarifa.
