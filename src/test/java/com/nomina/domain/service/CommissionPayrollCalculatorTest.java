@@ -1,4 +1,4 @@
-package domain.service;
+package com.nomina.domain.service;
 
 import com.nomina.domain.service.CommissionPayrollCalculator;
 import com.nomina.domain.vo.Money;

@@ -1,4 +1,4 @@
-package application.usecase;
+package com.nomina.application.usecase;
 
 import com.nomina.application.dto.EmployeeContract;
 import com.nomina.application.ports.out.EmployeeDataPort;

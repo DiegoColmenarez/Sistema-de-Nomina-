@@ -1,9 +1,7 @@
-package application.usecase;
+package com.nomina.application.usecase;
 
 import com.nomina.application.dto.PayrollResult;
 import com.nomina.application.dto.query.ListPayrollsQuery;
-import com.nomina.application.usecase.ListPayrollsService;
-import com.nomina.application.usecase.ListPayrollsUseCase;
 import org.junit.jupiter.api.Test;
 import java.time.YearMonth;
 import java.util.List;

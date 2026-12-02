@@ -1,4 +1,4 @@
-package application.usecase;
+package com.nomina.application.usecase;
 
 import com.nomina.application.dto.CommissionContract;
 import com.nomina.application.dto.EmployeeContract;
@@ -9,8 +9,6 @@ import com.nomina.application.dto.TemporaryContract;
 import com.nomina.application.dto.command.GeneratePayrollCommand;
 import com.nomina.application.factory.PayrollCalculatorFactory;
 import com.nomina.application.ports.out.EmployeeDataPort;
-import com.nomina.application.usecase.GeneratePayrollService;
-import com.nomina.application.usecase.GeneratePayrollUseCase;
 import com.nomina.domain.exceptions.EmployeeNotFoundException;
 import com.nomina.domain.exceptions.InvalidHoursWorkedException;
 import com.nomina.domain.exceptions.InvalidSalesException;
