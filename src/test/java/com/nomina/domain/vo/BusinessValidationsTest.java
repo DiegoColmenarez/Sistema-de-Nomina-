@@ -1,4 +1,4 @@
-package domain.vo;
+package com.nomina.domain.vo;
 
 import com.nomina.domain.exceptions.InvalidHoursWorkedException;
 import com.nomina.domain.exceptions.InvalidPayrollException;
