@@ -4,6 +4,7 @@ import com.nomina.application.dto.EmployeeContract;
 import com.nomina.application.dto.PayrollResult;
 import com.nomina.application.dto.command.GeneratePayrollCommand;
 import com.nomina.application.factory.PayrollCalculatorFactory;
+import com.nomina.application.ports.in.GeneratePayrollUseCase;
 import com.nomina.application.ports.out.EmployeeDataPort;
 import com.nomina.application.ports.out.SavePayrollPort;
 import com.nomina.domain.exceptions.EmployeeNotFoundException;

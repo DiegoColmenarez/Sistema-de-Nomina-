@@ -8,6 +8,7 @@ import com.nomina.application.dto.SalariedContract;
 import com.nomina.application.dto.TemporaryContract;
 import com.nomina.application.dto.command.GeneratePayrollCommand;
 import com.nomina.application.factory.PayrollCalculatorFactory;
+import com.nomina.application.ports.in.GeneratePayrollUseCase;
 import com.nomina.application.ports.out.EmployeeDataPort;
 import com.nomina.domain.exceptions.EmployeeNotFoundException;
 import com.nomina.domain.exceptions.InvalidHoursWorkedException;
