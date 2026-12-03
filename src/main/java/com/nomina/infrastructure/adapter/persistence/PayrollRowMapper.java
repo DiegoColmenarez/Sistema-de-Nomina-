@@ -1,4 +1,4 @@
-package com.nomina.infrastructure.persistence;
+package com.nomina.infrastructure.adapter.persistence;
 
 import com.nomina.application.dto.PayrollResult;
 import com.nomina.domain.vo.Money;

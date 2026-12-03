@@ -10,7 +10,7 @@ import com.nomina.application.usecase.GetPayrollService;
 import com.nomina.application.ports.in.GetPayrollUseCase;
 import com.nomina.application.usecase.ListPayrollsService;
 import com.nomina.application.ports.in.ListPayrollsUseCase;
-import com.nomina.infrastructure.persistence.SqlPayrollRepository;
+import com.nomina.infrastructure.adapter.persistence.SqlPayrollRepository;
 import javax.sql.DataSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
