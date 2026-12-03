@@ -7,9 +7,4 @@ import java.util.UUID;
 public record HourlyContract(UUID employeeId, String name, LocalDate hireDate,
                              Money hourlyRate, boolean acceptsSavingsFund)
         implements EmployeeContract {
-
-    @Override
-    public EmployeeType type() {
-        return EmployeeType.HOURLY;
-    }
 }
