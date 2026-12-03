@@ -2,6 +2,7 @@ package com.nomina.application.usecase;
 
 import com.nomina.application.dto.PayrollResult;
 import com.nomina.application.dto.query.ListPayrollsQuery;
+import com.nomina.application.ports.in.ListPayrollsUseCase;
 import com.nomina.application.ports.out.LoadPayrollPort;
 import java.util.List;
 import java.util.Objects;

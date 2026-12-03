@@ -2,7 +2,6 @@ package com.nomina.infrastructure.hr;
 
 import com.nomina.application.dto.CommissionContract;
 import com.nomina.application.dto.EmployeeContract;
-import com.nomina.application.dto.EmployeeType;
 import com.nomina.application.dto.HourlyContract;
 import com.nomina.application.dto.SalariedContract;
 import com.nomina.application.dto.TemporaryContract;
