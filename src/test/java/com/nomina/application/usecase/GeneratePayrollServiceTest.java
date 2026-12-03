@@ -1,4 +1,4 @@
-package application.usecase;
+package com.nomina.application.usecase;
 
 import com.nomina.application.dto.CommissionContract;
 import com.nomina.application.dto.EmployeeContract;
@@ -9,37 +9,32 @@ import com.nomina.application.dto.TemporaryContract;
 import com.nomina.application.dto.command.GeneratePayrollCommand;
 import com.nomina.application.factory.PayrollCalculatorFactory;
 import com.nomina.application.ports.out.EmployeeDataPort;
-import com.nomina.application.ports.out.SavePayrollPort;
-import com.nomina.application.usecase.GeneratePayrollService;
-import com.nomina.application.usecase.GeneratePayrollUseCase;
 import com.nomina.domain.exceptions.EmployeeNotFoundException;
 import com.nomina.domain.exceptions.InvalidHoursWorkedException;
 import com.nomina.domain.exceptions.InvalidSalesException;
+import com.nomina.domain.exceptions.PayrollAlreadyGeneratedException;
 import com.nomina.domain.vo.Money;
 import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class GeneratePayrollUseCaseTest {
+class GeneratePayrollServiceTest {
 
     private static final YearMonth PERIOD = YearMonth.of(2026, 11);
     private static final Money BASE_SALARY = new Money("1750905");
     private static final Money HOURLY_RATE = new Money("8338");
 
-    private final List<PayrollResult> saved = new ArrayList<>();
+    private final InMemoryPayrollStore store = new InMemoryPayrollStore();
 
     private GeneratePayrollUseCase useCaseWith(EmployeeContract contract) {
-        EmployeeDataPort employees = id -> Optional.of(contract);
-        SavePayrollPort storage = saved::add;
-        return new GeneratePayrollService(employees, storage, new PayrollCalculatorFactory());
+        EmployeeDataPort employees = new InMemoryEmployeeData(contract);
+        return new GeneratePayrollService(employees, store, new PayrollCalculatorFactory());
     }
 
     private GeneratePayrollCommand command(EmployeeContract contract, Integer hours, BigDecimal sales) {
@@ -150,8 +145,9 @@ class GeneratePayrollUseCaseTest {
 
         PayrollResult result = useCaseWith(contract).execute(command(contract, null, null));
 
-        assertEquals(1, saved.size());
-        assertEquals(result, saved.get(0));
+        assertEquals(1, store.all().size());
+        assertEquals(result, store.all().get(0));
+        assertNotNull(result.id());
         assertEquals(contract.employeeId(), result.employeeId());
         assertEquals(PERIOD, result.period());
     }
@@ -189,10 +185,22 @@ class GeneratePayrollUseCaseTest {
     }
 
     @Test
+    void siYaExisteLaNominaDeEseMesLanzaPayrollAlreadyGenerated() {
+        TemporaryContract contract =
+                new TemporaryContract(UUID.randomUUID(), "Carlos", BASE_SALARY);
+        GeneratePayrollUseCase useCase = useCaseWith(contract);
+        useCase.execute(command(contract, null, null));
+
+        assertThrows(PayrollAlreadyGeneratedException.class,
+                () -> useCase.execute(command(contract, null, null)));
+        assertEquals(1, store.all().size());
+    }
+
+    @Test
     void siElEmpleadoNoExisteLanzaEmployeeNotFound() {
-        EmployeeDataPort employees = id -> Optional.empty();
+        EmployeeDataPort employees = new InMemoryEmployeeData();
         GeneratePayrollUseCase useCase =
-                new GeneratePayrollService(employees, saved::add, new PayrollCalculatorFactory());
+                new GeneratePayrollService(employees, store, new PayrollCalculatorFactory());
 
         assertThrows(EmployeeNotFoundException.class,
                 () -> useCase.execute(new GeneratePayrollCommand(UUID.randomUUID(), PERIOD, null, null)));

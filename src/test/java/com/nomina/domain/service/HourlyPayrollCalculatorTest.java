@@ -1,4 +1,4 @@
-package domain.service;
+package com.nomina.domain.service;
 
 import com.nomina.domain.service.HourlyPayrollCalculator;
 import com.nomina.domain.vo.HoursWorked;
