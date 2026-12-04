@@ -1,4 +1,4 @@
-package com.nomina.infrastructure.entrypoint.rest.dto;
+package com.nomina.infrastructure.entrypoint.rest.dto.request;
 
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
