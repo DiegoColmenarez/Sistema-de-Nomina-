@@ -19,7 +19,7 @@ class InMemoryPayrollStore implements SavePayrollPort, LoadPayrollPort {
     @Override
     public void save(PayrollResult result) {
         if (existsByEmployeeAndPeriod(result.employeeId(), result.period())) {
-            throw new PayrollAlreadyGeneratedException(result.employeeId(), result.period());
+            throw PayrollAlreadyGeneratedException.forEmployeeAndPeriod(result.employeeId(), result.period());
         }
         rows.add(result);
     }
