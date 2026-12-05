@@ -1,50 +1,36 @@
-# Metodología de desarrollo - Módulo de Nómina
+# Metodología de Desarrollo
 
-## 1. Metodología de organización: Kanban
+El proyecto fue desarrollado utilizando el marco de trabajo ágil **Scrum**, permitiendo iteraciones rápidas, entregas funcionales y adaptabilidad a lo largo del ciclo de vida del software.
 
-El equipo organizó el trabajo con **Kanban**, un método que ayuda a ver y ordenar las tareas de un proyecto. Se basa en tres ideas:
+## 1. Equipo de Trabajo (CIPAS: Dev's Gang IV)
+*   **Isabel Salguedo:** Product Owner, Desarrollador Backend.
+*   **Diego Colmenarez:** Arquitecto de Software, Desarrollador Backend, QA.
+*   **Jhon Osorio:** Scrum Master, Desarrollador Backend, QA.
+*   **Sebastian Arango:** Desarrollador Backend, DevOps.
 
-- **Visualizar el trabajo:** cada tarea es una tarjeta en un tablero, y las columnas indican en qué estado está (por ejemplo, por hacer, en curso y terminada).
-- **Limitar el trabajo en curso:** se evita que cada persona tenga muchas tareas abiertas al mismo tiempo, para terminar lo que se empieza.
-- **Flujo continuo:** las tareas avanzan por las columnas a medida que se completan, sin esperar a ciclos de duración fija. Esto permite repartir el trabajo y ajustarlo cuando cambian los requisitos.
+## 2. Épicas del Proyecto
+El backlog del producto se dividió en dos grandes épicas para separar la lógica de negocio pura de la infraestructura tecnológica:
 
-Se eligió Kanban por ser ligero y adecuado para un equipo pequeño. Los requisitos del proyecto cambiaron durante el desarrollo (el sistema pasó de ser una aplicación aislada a un módulo de microservicios con arquitectura Onion), y Kanban permitió incorporar esos cambios sin replanificar todo.
+*   **Épica 1: Motor de cálculo de nómina:** Desarrollo del núcleo del negocio (independiente de frameworks). Automatiza la liquidación por tipo de empleado garantizando cálculos financieros válidos.
+*   **Épica 2: Servicio REST con persistencia PostgreSQL:** Exposición del motor a través de una API HTTP, persistencia en base de datos, simulación de la integración con Recursos Humanos y empaquetado del software.
 
-## 2. Cómo se aplicó
+## 3. Desarrollo por Sprints
+El proyecto se ejecutó en **dos Sprints de una semana** cada uno.
 
-El equipo trabajó con un tablero Kanban llamado **Módulo nómina ERP**, con tres columnas:
+### Sprint 1: Motor de cálculo (Core)
+*   **Objetivo:** Construir el dominio y los casos de uso sin depender de Spring o bases de datos.
+*   **Tareas clave:**
+    *   Creación de calculadoras para empleados (Asalariados, Por Horas, Por Comisión, Temporales).
+    *   Implementación de objetos de valor e inmutabilidad (Dinero, Horas, etc.).
+    *   Casos de uso de generación y consulta con repositorios en memoria.
+*   **Entregable:** Capas de dominio y aplicación completas con un 100% de la suite de pruebas unitarias en verde.
 
-- **Por hacer:** tareas pendientes, como integrar las ramas de infraestructura y documentación en `develop`, ejecutar pruebas de humo por consola y generar la entrega final.
-- **En proceso:** tareas en desarrollo, como actualizar `Main.java` y el repositorio en memoria para usar el nuevo servicio de generación de nómina, redactar el SRS y la metodología en la carpeta `docs/`, y estructurar el README.
-- **Hecho:** tareas terminadas, como implementar los objetos de valor inmutables (dinero, porcentaje, ventas, horas trabajadas, antigüedad y nómina), desarrollar la jerarquía de excepciones del dominio, implementar la estrategia de cálculo de nómina para los cuatro tipos de empleados y diseñar el contrato de entrada con una interfaz sellada.
-
-Cada tarea se registró como una tarjeta que avanzaba de izquierda a derecha según su estado. Así, en cualquier momento el equipo podía ver quién hacía qué y qué faltaba, y las tareas nuevas que surgieron con el cambio de arquitectura se agregaron al tablero sin replanificar todo.
-
-### Tablero Kanban
-
-![Tablero Kanban del Módulo nómina ERP](img/tablero-kanban.png)
-
-## 3. Control de versiones con Git y GitHub
-
-El código y la documentación se gestionan en un repositorio de GitHub, con el siguiente flujo:
-
-1. Cada integrante hace un **fork** del repositorio principal, que es una copia propia donde puede trabajar sin afectar el proyecto.
-2. El trabajo se hace en una **rama por funcionalidad**, con nombres descriptivos como `feat/domain` o `feat/docs`.
-3. Los cambios se guardan en **commits** con mensajes que indican el tipo de cambio, por ejemplo `feat:` para una funcionalidad nueva, `refactor:` para una mejora del código sin cambiar su comportamiento y `docs:` para documentación.
-4. Al terminar, se envía un **pull request** al repositorio principal. El equipo revisa los cambios y, si están bien, se integran.
-
-Este flujo deja registro de quién cambió qué y cuándo, y evita que el código principal se modifique sin revisión.
-
-## 4. Prácticas de desarrollo
-
-- **Arquitectura Onion:** el código se organiza en tres capas (dominio, aplicación e infraestructura). Las dependencias apuntan siempre hacia el dominio, que contiene las reglas del negocio y no depende de ninguna otra capa.
-- **Principios SOLID y código limpio:** cada tipo de empleado calcula su nómina en su propia clase, lo que permite agregar tipos nuevos sin modificar los existentes.
-- **Refactorización:** el código se mejora de forma continua, como ocurrió al eliminar clases que dejaron de ser necesarias.
-- **Pruebas unitarias y TDD:** la lógica de dominio se desarrolla verificándola con pruebas automáticas.
-- **Comentarios en el código:** se documentan las clases y los métodos principales para facilitar su comprensión.
-
-## 5. Documentación del proyecto
-
-- **SRS (especificación de requisitos de software):** describe qué hace el módulo, sus reglas de negocio y sus requisitos. Ver [SRS.md](SRS.md).
-- **ADR (registro de decisiones de arquitectura):** deja constancia de las decisiones importantes y de por qué se tomaron, como la elección de la arquitectura Onion.
-- **Diagramas C4 y de casos de uso:** muestran el contexto, los contenedores y las funciones del módulo. Están incluidos en el SRS.
+### Sprint 2: API REST, Base de Datos y Docker
+*   **Objetivo:** Exponer la lógica del Sprint 1 mediante Endpoints REST, guardar resultados y preparar el entorno para producción local.
+*   **Tareas clave:**
+    *   Implementación de base de datos PostgreSQL (Scripts y Repositorio JDBC).
+    *   Creación de Controladores REST (`POST` y `GET`).
+    *   Simulación de la API de RR.HH. usando un interceptor HTTP interno (`RestClient`).
+    *   Manejo global de excepciones (`ProblemDetail`).
+    *   Creación del `Dockerfile` y validaciones con Postman.
+*   **Entregable:** Microservicio de nómina funcional, empaquetado en Docker, con persistencia y evidencias de pruebas automatizadas y manuales completas.
