@@ -67,7 +67,7 @@ class PayrollControllerTest {
 
     @Test
     void empleadoInexistenteDevuelve404() throws Exception {
-        when(generate.execute(any(GeneratePayrollCommand.class))).thenThrow(new EmployeeNotFoundException(EMPLOYEE));
+        when(generate.execute(any(GeneratePayrollCommand.class))).thenThrow(EmployeeNotFoundException.withId(EMPLOYEE));
 
         mvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(body("{\"period\":\"2026-11\"}")))
                 .andExpect(status().isNotFound());
@@ -76,7 +76,7 @@ class PayrollControllerTest {
     @Test
     void nominaYaGeneradaDevuelve409() throws Exception {
         when(generate.execute(any(GeneratePayrollCommand.class)))
-                .thenThrow(new PayrollAlreadyGeneratedException(EMPLOYEE, PERIOD));
+                .thenThrow(PayrollAlreadyGeneratedException.forEmployeeAndPeriod(EMPLOYEE, PERIOD));
 
         mvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(body("{\"period\":\"2026-11\"}")))
                 .andExpect(status().isConflict());

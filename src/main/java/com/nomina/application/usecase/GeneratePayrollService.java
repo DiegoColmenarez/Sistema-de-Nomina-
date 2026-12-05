@@ -30,10 +30,10 @@ public final class GeneratePayrollService implements GeneratePayrollUseCase {
     @Override
     public PayrollResult execute(GeneratePayrollCommand command) {
         EmployeeContract contract = employees.findById(command.employeeId())
-                .orElseThrow(() -> new EmployeeNotFoundException(command.employeeId()));
+                .orElseThrow(() -> EmployeeNotFoundException.withId(command.employeeId()));
 
         if (storage.existsByEmployeeAndPeriod(command.employeeId(), command.period())) {
-            throw new PayrollAlreadyGeneratedException(command.employeeId(), command.period());
+            throw PayrollAlreadyGeneratedException.forEmployeeAndPeriod(command.employeeId(), command.period());
         }
 
         Employee employee = new Employee(contract.employeeId(), contract.name(),
