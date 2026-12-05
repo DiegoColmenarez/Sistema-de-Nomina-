@@ -18,6 +18,6 @@ public final class GetPayrollService implements GetPayrollUseCase {
     @Override
     public PayrollResult execute(GetPayrollQuery query) {
         return payrolls.findByEmployeeAndPeriod(query.employeeId(), query.period())
-                .orElseThrow(() -> new PayrollNotFoundException(query.employeeId(), query.period()));
+                .orElseThrow(() -> PayrollNotFoundException.forEmployeeAndPeriod(query.employeeId(), query.period()));
     }
 }

@@ -48,7 +48,7 @@ public final class SqlPayrollRepository implements SavePayrollPort, LoadPayrollP
         } catch (SQLException e) {
             // La restricción UNIQUE (employee_id, period) cubre dos peticiones casi simultáneas.
             if (UNIQUE_VIOLATION.equals(e.getSQLState())) {
-                throw new PayrollAlreadyGeneratedException(result.employeeId(), result.period());
+                throw PayrollAlreadyGeneratedException.forEmployeeAndPeriod(result.employeeId(), result.period());
             }
             throw new PayrollPersistenceException("No se pudo guardar la nómina", e);
         }
